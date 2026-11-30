@@ -74,6 +74,7 @@ nav a:hover { color: var(--pink); }
   border: 1.5px solid var(--lilac); color: var(--lilac);
   background: rgba(67, 51, 107, .5);
 }
+.pill-deadline { border-color: var(--pink); color: var(--pink); }
 .btn {
   display: inline-block; margin-top: 2rem;
   padding: .85rem 1.8rem; border-radius: 10px;
@@ -105,6 +106,8 @@ section h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--lilac); margin-
 .card h3 { color: var(--pink); font-size: 1.1rem; margin-bottom: .6rem; }
 .card ul { padding-left: 1.2rem; color: var(--muted); }
 .card li { margin-bottom: .3rem; }
+.card p { color: var(--muted); }
+.card strong { color: var(--pink); }
 
 table { width: 100%; border-collapse: collapse; background: var(--nebula); border-radius: 14px; overflow: hidden; }
 th, td { text-align: left; padding: .9rem 1.1rem; border-bottom: 1px solid rgba(192, 132, 252, .2); }

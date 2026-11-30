@@ -89,16 +89,27 @@ section h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--lilac); margin-
 .lead { color: var(--muted); max-width: 62ch; margin-bottom: 2rem; }
 
 /* ---------- Sector grid ---------- */
-.sectors { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+.sectors { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); align-items: start; gap: 1rem; }
 .sector {
   background: var(--panel); border: 1px solid rgba(192, 132, 252, .3);
   border-radius: 14px; padding: 1.1rem 1.2rem;
-  display: flex; align-items: center; gap: .8rem;
-  font-weight: 600;
   transition: border-color .2s, transform .2s;
 }
-.sector:hover { border-color: var(--pink); transform: translateY(-3px); }
+.sector:hover, .sector[open] { border-color: var(--pink); }
+.sector > summary {
+  display: flex; align-items: center; gap: .8rem;
+  font-weight: 600; cursor: pointer; list-style: none;
+}
+.sector > summary::-webkit-details-marker { display: none; }
+.sector > summary::after { content: "+"; margin-left: auto; color: var(--pink); font-size: 1.2rem; line-height: 1; }
+.sector[open] > summary::after { content: "\2212"; }
+.sector > summary:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
 .sector .icon { font-size: 1.7rem; }
+.incharges { margin-top: .9rem; padding-top: .8rem; border-top: 1px solid rgba(192, 132, 252, .25); }
+.incharges p { color: var(--pink); font-size: .8rem; font-weight: 700; margin: .6rem 0 .2rem; }
+.incharges p:first-child { margin-top: 0; }
+.incharges ul { padding-left: 1.2rem; color: var(--muted); font-size: .85rem; }
+.incharges li { margin-bottom: .15rem; }
 
 /* ---------- Info / schedule ---------- */
 .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
